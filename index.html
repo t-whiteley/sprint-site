@@ -1,14 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;background:#fff;color:#0D0D0D;font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.2px}main{max-width:640px;margin:0 auto;padding:56px 20px 80px}h1{font-size:40px;line-height:1.1;margin:20px 0 12px;letter-spacing:-.5px}h2{font-size:20px;margin:32px 0 8px}p,li{color:#3F3F46}a{color:#0D0D0D}ul{padding-left:20px}.sub{font-size:20px;color:#5D5D5D}.foot{margin-top:48px;font-size:14px;color:#5D5D5D}</style><title>Sprint</title></head>
-<body><main>
-<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8L21.2 12L12 21.2L2.8 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.5L13.6 10.4L17.5 12L13.6 13.6L12 17.5L10.4 13.6L6.5 12L10.4 10.4Z" fill="currentColor"/></svg>
-<h1>Sprint</h1>
-<p class="sub">Turn any goal into a plan that adapts.</p>
-<ul>
-<li>Tell Sprint one goal. An AI coach asks a few questions and builds a 13-week plan: milestones, then tasks by week.</li>
-<li>Log each day's tasks with a swipe.</li>
-<li>When life gets in the way, the coach finds the real cause and proposes a small change to the plan. You accept it or tweak it.</li>
-</ul>
-<p>Sprint is an iPhone app in beta on TestFlight.</p>
-<p class="foot"><a href="privacy.html">Privacy policy</a> · Contact: <a href="mailto:tomas.whiteley2004@gmail.com">tomas.whiteley2004@gmail.com</a></p>
-</main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sprint AI</title>
+<meta name="description" content="A coach for the goals that don’t have an app. Say your goal in a line, get this week’s tasks.">
+<meta property="og:title" content="Sprint AI">
+<meta property="og:description" content="A coach for the goals that don’t have an app.">
+<meta property="og:image" content="https://sprint.surf/icon.png">
+<meta property="og:url" content="https://sprint.surf/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--ink:#0C0C10;--grey:#66666E;--fill:#ECEBF1;--ease:cubic-bezier(.2,.8,.2,1);--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;--gut:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:17px/1.45 var(--sf);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:max(32px,env(safe-area-inset-top)) var(--gut) 0;display:grid;gap:48px;justify-items:center;align-content:start;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.3px}
+.brand img{width:36px;height:36px;border-radius:22.5%}
+h1{margin:28px 0 14px;font-size:clamp(32px,9.4vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.sub{margin:0 auto;max-width:28em;color:var(--grey);font-size:clamp(16px,4.4vw,20px);text-wrap:pretty}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-width:188px;padding:11px 24px 11px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;text-align:left;transition:transform .2s var(--ease)}
+.btn.alt{background:var(--fill);color:var(--ink)}
+a.btn:active{transform:scale(.97)}
+.btn svg{width:26px;height:26px;flex:none}
+.btn small{display:block;font-size:12px;line-height:15px;opacity:.72}
+.btn b{display:block;font-size:19px;line-height:23px;font-weight:600;letter-spacing:-.3px}
+.free{margin:12px 0 0;color:var(--grey);font-size:13px;line-height:18px}
+.phone{--w:min(300px,72vw);width:var(--w);padding:calc(var(--w)*.02);border-radius:calc(var(--w)*.136);background:var(--ink);box-shadow:0 40px 90px rgba(13,13,13,.14)}
+.phone img{display:block;width:100%;height:auto;border-radius:calc(var(--w)*.116)}
+footer{padding:48px var(--gut) max(32px,env(safe-area-inset-bottom));text-align:center;color:var(--grey);font-size:13px}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:var(--ink)}
+.rise{animation:rise .9s var(--ease) both}
+.phone.rise{animation-duration:1.2s;animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+/* side by side only when the screen is wide and tall enough for the phone */
+@media (min-width:880px) and (min-height:620px){
+  main{grid-template-columns:1fr auto;align-content:center;align-items:center;justify-items:start;gap:64px;padding-top:48px;padding-inline:40px;text-align:left}
+  h1{font-size:clamp(48px,5.2vw,64px)}
+  .sub{margin:0}
+  .ctas{justify-content:flex-start}
+  .phone{--w:min(340px,calc((100svh - 160px) / 2.17))}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="rise">
+    <div class="brand"><img src="icon.png" alt="">Sprint AI</div>
+    <h1>A coach for the goals that don’t have an app</h1>
+    <p class="sub">Say your goal in a line. Your coach maps the milestones and this week’s tasks, and moves the plan when life gets in the way.</p>
+    <div class="ctas">
+      <!-- on 22 Dec: make this an <a href="App Store URL"> -->
+      <div class="btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+        <span><small>Coming 22 Dec</small><b>App Store</b></span>
+      </div>
+      <a class="btn alt" href="https://testflight.apple.com/join/TKMzE4uP">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.9"/><path id="bl" d="M12 9.6c-1.6-1.4-2.1-3.7-1.2-5.3.4-.6.9-.8 1.2-.8s.8.2 1.2.8c.9 1.6.4 3.9-1.2 5.3z"/><use href="#bl" transform="rotate(120 12 12)"/><use href="#bl" transform="rotate(240 12 12)"/></svg>
+        <span><small>Join the beta on</small><b>TestFlight</b></span>
+      </a>
+    </div>
+    <p class="free">Free to start, 1 goal at a time.</p>
+  </section>
+  <div class="phone rise"><img src="app.jpg" alt="Sprint AI showing a goal: Play 3 songs on guitar, 25% done, ahead of plan" width="720" height="1564"></div>
+</main>
+<footer><a href="privacy.html">Privacy policy</a> · <a href="mailto:tomas.whiteley2004@gmail.com">Contact</a></footer>
+</body>
+</html>
